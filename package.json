@@ -1,0 +1,46 @@
+{
+  "name": "cleantimeline",
+  "displayName": "CleanTimeline",
+  "description": "Granular control over VS Code Local History. Delete snapshots or fully clean timeline entries per file.",
+  "version": "0.0.1",
+  "publisher": "cleantimeline",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Productivity"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:cleanTimeline.cleanCurrentFile",
+    "onCommand:cleanTimeline.manageSnapshots"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cleanTimeline.cleanCurrentFile",
+        "title": "Clean Full History for Current File",
+        "category": "CleanTimeline"
+      },
+      {
+        "command": "cleanTimeline.manageSnapshots",
+        "title": "Manage Local History Snapshots for Current File",
+        "category": "CleanTimeline"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo \"No lint configured\"",
+    "test": "echo \"No tests yet\""
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "vsce": "^2.15.0"
+  }
+}
